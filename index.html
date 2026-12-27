@@ -1,141 +1,139 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Star Bright Autos | Premium Texas Cars</title>
-<script src="https://checkout.flutterwave.com/v3.js"></script>
+<title>Star Bright Autos</title>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#f4f6f8;color:#111827}
-header{background:#0f172a;padding:0 20px;display:flex;justify-content:space-between;align-items:center;height:68px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.2)}
-.logo{display:flex;align-items:center;gap:10px}.logo-icon{background:#facc15;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}.logo-text b{color:white;font-size:18px}.logo-text span{color:#facc15;font-size:11px;letter-spacing:2px;font-weight:800}
-.btn-logout{background:white;color:#0f172a;padding:9px 16px;border-radius:999px;font-weight:800;border:none;cursor:pointer;font-size:13px}
-.hero{background:linear-gradient(90deg,rgba(15,23,42,.92),rgba(15,23,42,.55)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200');background-size:cover;background-position:center;color:white;padding:42px 22px}
-.hero small{background:#facc15;color:#111;padding:7px 12px;border-radius:999px;font-weight:800;font-size:12px}.hero h1{font-size:38px;line-height:1.08;margin:16px 0 12px}.hero h1 span{color:#facc15}.hero p{color:#e2e8f0;line-height:1.6;max-width:520px;font-size:15px}
-.container{max-width:1080px;margin:0 auto;padding:20px}.card-white{background:white;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(0,0,0,.07);margin-bottom:16px}.card-white h2{font-size:21px}.card-white p.sub{color:#6b7280;font-size:13px;line-height:1.5}
-label{display:block;font-size:13px;font-weight:700;color:#374151;margin:14px 0 6px}input,select{width:100%;padding:13px 14px;border:1.5px solid #e5e7eb;border-radius:11px;font-size:15px;outline:none;background:#f9fafb}
-.btn{background:#facc15;color:#111;padding:14px;border-radius:11px;font-weight:800;border:none;cursor:pointer;width:100%;font-size:15px;margin-top:16px}.btn:hover{background:#eab308}.msg{margin-top:12px;color:#b45309;font-weight:700;font-size:13px}
-.grid{display:grid;gap:16px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:48px}}
-.car{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.07)}.car img{width:100%;height:190px;object-fit:cover}.car-body{padding:16px}.tag{background:#dcfce7;color:#166534;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.tag2{background:#fef3c7;color:#92400e;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800}.car-body h3{font-size:17px}.car-body p.meta{color:#6b7280;font-size:13px;margin:7px 0}.price{color:#15803d;font-weight:900;font-size:21px}
-.nav{display:flex;gap:8px;background:white;padding:12px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.05);margin-bottom:16px;position:sticky;top:76px;z-index:5}.nav button{flex:1;padding:11px;border:none;border-radius:10px;font-weight:800;cursor:pointer;background:#f3f4f6}.nav button.active{background:#0f172a;color:white}
-.welcome{background:#0f172a;color:white;border-radius:18px;padding:20px;margin-bottom:16px}.summary{background:#0f172a;color:white;border-radius:14px;padding:16px;line-height:1.9;font-size:14px}.summary b{color:#facc15}.success{background:#dcfce7;color:#166534;padding:14px;border-radius:11px;font-weight:700;font-size:14px}.warning{background:#fef3c7;color:#92400e;padding:14px;border-radius:11px;font-weight:700;font-size:14px}
-footer{background:#0f172a;color:#94a3b8;text-align:center;padding:28px 20px;margin-top:20px;font-size:13px;line-height:1.7}footer b{color:white}.page{display:none}.page.active{display:block}.otp-box{background:#fefce8;border:2px dashed #facc15;padding:16px;border-radius:12px;margin-top:14px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f4f4;color:#111}
+header{background:#111;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px} header h1 span{color:#f5c518}
+button{cursor:pointer;border:0;border-radius:8px}
+.login-btn{background:#f5c518;padding:10px 16px;font-weight:700}
+.hero{background:#111;color:#fff;padding:40px 20px;text-align:center}
+.hero h2{font-size:32px;margin-bottom:10px}.hero p{opacity:.8}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding:20px;max-width:1200px;margin:auto}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card-body{padding:16px}.card-body h3{font-size:19px;margin-bottom:6px}
+.price{font-weight:800;font-size:20px;margin:8px 0;color:#0a7a42}
+.card-body p{font-size:14px;color:#555}
+.buy{width:100%;background:#111;color:#fff;padding:12px;margin-top:12px;font-weight:700}
+.buy:hover{background:#f5c518;color:#111}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center;padding:16px;z-index:20}
+.modal.open{display:flex}
+.box{background:#fff;width:100%;max-width:400px;border-radius:14px;padding:22px}
+.box h3{margin-bottom:12px}.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.box .primary{width:100%;background:#f5c518;padding:13px;font-weight:800;margin-top:10px}
+.close{float:right;font-size:22px;cursor:pointer}
+.note{font-size:13px;color:#666;margin-top:10px;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="logo"><div class="logo-icon">★</div><div class="logo-text"><b>STAR BRIGHT AUTOS</b><br><span>TEXAS • WORLDWIDE</span></div></div><button class="btn-logout" onclick="logout()">Logout</button></header>
-
-<div style="background:#111827;padding:14px 16px;">
-<p style="color:white;font-size:13px;font-weight:800;margin-bottom:8px">🎵 Now Playing: BABY I'M BACK - The Kid LAROI</p>
-<iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/1KZfsdxhCqX3SJnRjRPJiD?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-<p style="color:#9ca3af;font-size:11px;margin-top:6px">Tap Play above to listen on Spotify.</p>
+<header>
+  <h1>STAR BRIGHT <span>AUTOS</span></h1>
+  <button class="login-btn" onclick="openLogin()">Login / Sign Up</button>
+</header>
+<div class="hero">
+  <h2>Clean Cars. Real Pictures. Best Prices.</h2>
+  <p>28 cars - every car has its own picture. Login with email OTP to buy.</p>
 </div>
-
-<!-- PAGE 1 ACCOUNT -->
-<div id="page-account" class="page active">
-<div class="hero"><small>✦ $500 GIFT CARD • FIRST 50 BUYERS</small><h1>Premium Texas Cars.<br><span>Delivered To Your Country.</span></h1><p>Inspected, clean-title cars from Texas. Reserve with a small deposit, inspect by video call, then we ship to you.</p></div>
-<div class="container">
-<div class="card-white">
-<h2>Create your account</h2><p class="sub">We will send a 6-digit OTP code to your email to verify you.</p>
-<label>Full Name</label><input id="regName" placeholder="e.g. John Ade">
-<label>Email Address</label><input id="regEmail" placeholder="you@email.com">
-<label>Phone Number</label><input id="regPhone" placeholder="+234 ...">
-<label>Country</label><select id="regCountry"></select>
-<label>Create Password</label><input id="regPass" type="password" placeholder="Choose a secure password">
-<button class="btn" onclick="sendOTP()">Send OTP Code To My Email →</button>
-<p id="regMsg" class="msg"></p>
-<div id="otpArea" style="display:none" class="otp-box">
-<label>Enter OTP Code Sent To Your Email</label><input id="otpInput" placeholder="Enter 6-digit code" maxlength="6">
-<button class="btn" onclick="verifyOTP()">Verify OTP & Create Account</button>
-<p style="font-size:12px;color:#6b7280;margin-top:8px">Did not receive it? Tap Send OTP again. For demo, your code will also show here if EmailJS is not set up yet.</p>
-<p id="demoOtp" style="font-weight:800;color:#b45309"></p>
+<div class="cars" id="cars"></div>
+<div class="modal" id="loginModal">
+  <div class="box">
+    <span class="close" onclick="closeLogin()">×</span>
+    <h3>Login with Email OTP</h3>
+    <input id="emailInput" type="email" placeholder="Enter your email">
+    <button class="primary" onclick="sendOTPClick()">Send OTP Code</button>
+    <div id="otpSection" style="display:none">
+      <input id="otpInput" type="text" placeholder="Enter 6-digit OTP from your email" maxlength="6">
+      <button class="primary" onclick="verifyOTP()">Verify & Login</button>
+    </div>
+    <p class="note" id="loginMsg">OTP will be sent to your email via Star Bright Autos.</p>
+  </div>
 </div>
-<div style="text-align:center;margin:18px 0;color:#9ca3af;font-size:12px;font-weight:700">— ALREADY HAVE AN ACCOUNT? —</div>
-<label>Email Address</label><input id="logEmail" placeholder="you@email.com">
-<label>Password</label><input id="logPass" type="password" placeholder="Your password">
-<button class="btn" onclick="login()">Login & View Cars →</button>
-<p id="logMsg" class="msg"></p>
-</div>
-</div>
-</div>
-
-<!-- PAGE 2 CARS -->
-<div id="page-cars" class="page">
-<div class="container">
-<div class="nav"><button class="active">🚗 Cars (25)</button><button onclick="showPage('checkout')">💳 Checkout</button><button onclick="showPage('account')">👤 Account</button></div>
-<div class="welcome"><h2 id="welcomeText">Welcome</h2><p>25 most popular cars people buy. Choose one to reserve with $500.</p></div>
-<label>Search Cars</label><input id="searchCar" oninput="filterCars()" placeholder="Search e.g. Camry, Tesla, Corolla...">
-<div class="grid" id="carGrid"></div>
-</div>
-</div>
-
-<!-- PAGE 3 CHECKOUT -->
-<div id="page-checkout" class="page">
-<div class="container">
-<div class="nav"><button onclick="showPage('cars')">← Back To Cars</button><button class="active">💳 Checkout</button><button onclick="showPage('account')">👤 Account</button></div>
-<div class="card-white">
-<h2>Checkout - Pay Your Deposit</h2><p class="sub">You only pay the deposit today. Balance after video inspection.</p>
-<p id="selectedCar" style="margin:14px 0;color:#b45309;font-weight:800">Please select a car first.</p><p id="orderText" style="font-weight:700"></p>
-<label>Delivery Country</label><select id="shipCountry"></select>
-<label>Delivery Address</label><input id="shipAddress" placeholder="Enter your full delivery address">
-<div class="summary" style="margin-top:16px">Total Car Price: <b id="totalPrice">$0</b><br>Deposit Due Today: <b id="depositPrice">$0</b><br>Balance After Inspection: <b id="balancePrice">$0</b></div>
-<button class="btn" onclick="payWithFlutterwave()">Pay $500 Deposit Securely • Flutterwave</button>
-<p style="font-size:12px;color:#6b7280;margin-top:10px;text-align:center">🔒 Secure payment by Flutterwave. Card • Bank Transfer • USSD</p>
-<div id="payMsg" style="margin-top:12px"></div>
-</div>
-</div>
-</div>
-<footer><b>STAR BRIGHT AUTOS</b><br>Texas, United States • Trusted Texas Dealer<br>© 2026 Star Bright Autos. All rights reserved.</footer>
-
 <script>
-const FLW_PUBLIC_KEY = "FLWPUBK_TEST-ec0b0e43a70a14694e3481ee79006da2-X";
-const EMAILJS_PUBLIC_KEY = "PUT_YOUR_EMAILJS_PUBLIC_KEY";
-const EMAILJS_SERVICE_ID = "PUT_YOUR_SERVICE_ID";
-const EMAILJS_TEMPLATE_ID = "PUT_YOUR_TEMPLATE_ID";
-try{emailjs.init(EMAILJS_PUBLIC_KEY)}catch(e){}
-const countries=["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina","Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Canada","Cape Verde","Central African Republic","Chad","Chile","China","Colombia","Comoros","Congo","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Eritrea","Estonia","Eswatini","Ethiopia","Fiji","Finland","France","Gabon","Gambia","Georgia","Germany","Ghana","Greece","Grenada","Guatemala","Guinea","Guinea-Bissau","Guyana","Haiti","Honduras","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Ivory Coast","Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kiribati","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Marshall Islands","Mauritania","Mauritius","Mexico","Micronesia","Moldova","Monaco","Mongolia","Montenegro","Morocco","Mozambique","Myanmar","Namibia","Nauru","Nepal","Netherlands","New Zealand","Nicaragua","Niger","Nigeria","North Korea","North Macedonia","Norway","Oman","Pakistan","Palau","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia","Rwanda","Saint Kitts and Nevis","Saint Lucia","Saint Vincent and the Grenadines","Samoa","San Marino","Sao Tome and Principe","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","Somalia","South Africa","South Korea","South Sudan","Spain","Sri Lanka","Sudan","Suriname","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor-Leste","Togo","Tonga","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Tuvalu","Uganda","Ukraine","United Arab Emirates","United Kingdom","United States","Uruguay","Uzbekistan","Vanuatu","Vatican City","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"];
-document.getElementById('regCountry').innerHTML=countries.map(c=>'<option>'+c+'</option>').join('');
-document.getElementById('shipCountry').innerHTML=countries.map(c=>'<option>'+c+'</option>').join('');
-const cars=[
-{name:"2019 Toyota Camry SE",price:13500,city:"Austin, TX",miles:"51,000",img:"photo-1621007947382-bb3c3994e3fb"},
-{name:"2022 Toyota Corolla LE",price:14900,city:"Dallas, TX",miles:"34,000",img:"photo-1621007947382-bb3c3994e3fb"},
-{name:"2021 Toyota RAV4 XLE",price:21900,city:"Houston, TX",miles:"38,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2021 Toyota Tacoma TRD Sport",price:24900,city:"Houston, TX",miles:"35,000",img:"photo-1533473359331-0135ef1b58bf"},
-{name:"2020 Toyota Highlander XLE",price:23900,city:"Dallas, TX",miles:"44,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2021 Honda Accord Sport",price:19900,city:"Austin, TX",miles:"36,000",img:"photo-1555215695-3004980ad54e"},
-{name:"2020 Honda Civic EX",price:15900,city:"Dallas, TX",miles:"41,000",img:"photo-1555215695-3004980ad54e"},
-{name:"2021 Honda CR-V EX",price:21900,city:"Houston, TX",miles:"39,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2022 Tesla Model Y Long Range",price:28500,city:"Dallas, TX",miles:"28,000",img:"photo-1560958089-b8a1929cea89"},
-{name:"2021 Tesla Model 3 Standard Range",price:22900,city:"Austin, TX",miles:"32,000",img:"photo-1536700503339-1e4b06520771"},
-{name:"2023 Tesla Model S Plaid",price:58900,city:"Dallas, TX",miles:"18,000",img:"photo-1560958089-b8a1929cea89"},
-{name:"2021 BMW 330i M Sport",price:18500,city:"Dallas, TX",miles:"38,000",img:"photo-1555215695-3004980ad54e"},
-{name:"2020 BMW X3 xDrive30i",price:23900,city:"Houston, TX",miles:"42,000",img:"photo-1555215695-3004980ad54e"},
-{name:"2020 Mercedes-Benz C300",price:17900,city:"Houston, TX",miles:"42,500",img:"photo-1618843479313-40f8afb4b4d8"},
-{name:"2021 Mercedes-Benz GLC 300",price:25900,city:"Dallas, TX",miles:"36,000",img:"photo-1618843479313-40f8afb4b4d8"},
-{name:"2020 Ford F-150 XLT",price:21500,city:"San Antonio, TX",miles:"48,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2021 Ford Mustang GT",price:26900,city:"Dallas, TX",miles:"29,000",img:"photo-1492144534655-ae79c964c9d7"},
-{name:"2020 Ford Explorer XLT",price:20900,city:"Austin, TX",miles:"45,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2021 Nissan Altima SV",price:15900,city:"Houston, TX",miles:"40,000",img:"photo-1555215695-3004980ad54e"},
-{name:"2022 Nissan Rogue SV",price:18900,city:"Dallas, TX",miles:"31,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2021 Hyundai Elantra SEL",price:14500,city:"Austin, TX",miles:"37,000",img:"photo-1555215695-3004980ad54e"},
-{name:"2021 Hyundai Tucson SEL",price:17900,city:"Houston, TX",miles:"35,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2022 Kia Sorento EX",price:20900,city:"Dallas, TX",miles:"33,000",img:"photo-1568605117036-5fe5e7bab0b7"},
-{name:"2021 Lexus RX 350",price:27900,city:"Dallas, TX",miles:"38,000",img:"photo-1618843479313-40f8afb4b4d8"},
-{name:"2020 Audi A4 Premium",price:19900,city:"Houston, TX",miles:"39,000",img:"photo-1555215695-3004980ad54e"}
+emailjs.init("xS8jrLGLe4ivb7M4k");
+const SERVICE_ID = "service_ssgks16";
+const TEMPLATE_ID = "template_otpauth";
+const cars = [
+  {name:"Audi S5 2023", price:42500, img:"car-audi.jpg", desc:"Black • Automatic • Petrol • Sport Package"},
+  {name:"Toyota Land Cruiser Prado 2024", price:68500, img:"car-prado.jpg", desc:"Black/White • 4WD • Diesel • 7 Seats"},
+  {name:"Lamborghini Urus 2023", price:215000, img:"car-urus.jpg", desc:"Green • Automatic • Petrol • V8"},
+  {name:"Tesla Model Y 2025", price:48900, img:"car-tesla-black.jpg", desc:"Black • Electric • Autopilot • AWD"},
+  {name:"Toyota Highlander 2024", price:45900, img:"car-highlander.jpg", desc:"Red • Automatic • Petrol • 7 Seats"},
+  {name:"Toyota Corolla 2023", price:23500, img:"car-corolla.jpg", desc:"White • Hybrid • Automatic"},
+  {name:"Tesla Model Y 2024", price:46500, img:"car-tesla-white.jpg", desc:"White • Electric • Long Range"},
+  {name:"Chevrolet Trailblazer 2024", price:27900, img:"car-trailblazer.jpg", desc:"White • Automatic • Petrol • SUV"},
+  {name:"Toyota Tacoma 2024", price:38900, img:"car-tacoma.jpg", desc:"Red • 4WD • Petrol • Pickup"},
+  {name:"Changan CS35 Plus 2024", price:21500, img:"car-changan.jpg", desc:"Red • Automatic • Petrol • SUV"},
+  {name:"Lexus NX 350 2024", price:52900, img:"car-lexus.jpg", desc:"Red • Automatic • Hybrid • Luxury"},
+  {name:"Mercedes C63 AMG 2023", price:78500, img:"car-c63.jpg", desc:"White • Automatic • Petrol • AMG"},
+  {name:"Mercedes GLC Coupe AMG 2023", price:71900, img:"car-glc.jpg", desc:"Black • Automatic • Petrol • AMG"},
+  {name:"Audi RS7 Sportback 2023", price:118000, img:"car-rs7.jpg", desc:"Grey • Automatic • Petrol • V8"},
+  {name:"Lamborghini Huracan EVO 2023", price:245000, img:"car-huracan.jpg", desc:"Grey • Automatic • Petrol • V10"},
+  {name:"Toyota Hilux 2024", price:39500, img:"car-hilux.jpg", desc:"Silver • 4WD • Diesel • Pickup"},
+  {name:"Chevrolet Tracker 2024", price:24900, img:"car-chevy.jpg", desc:"Black • Automatic • Petrol • SUV"},
+  {name:"Toyota Highlander 2023", price:42900, img:"car-highlander2.jpg", desc:"Grey • Automatic • Petrol • 7 Seats"},
+  {name:"BMW X5 2024", price:68900, img:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80", desc:"Black • Automatic • Petrol • AWD"},
+  {name:"Range Rover Sport 2024", price:89900, img:"https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=800&q=80", desc:"White • Automatic • Petrol • Luxury"},
+  {name:"Ford Mustang GT 2024", price:45900, img:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=800&q=80", desc:"Red • Automatic • Petrol • V8"},
+  {name:"Porsche 911 Carrera 2023", price:129000, img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80", desc:"Yellow • Automatic • Petrol • Sport"},
+  {name:"Honda Accord 2024", price:29900, img:"https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80", desc:"Silver • Automatic • Hybrid"},
+  {name:"Nissan Altima 2024", price:26900, img:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&q=80", desc:"Blue • Automatic • Petrol"},
+  {name:"Kia Sorento 2024", price:34900, img:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80", desc:"Grey • Automatic • Petrol • 7 Seats"},
+  {name:"Hyundai Tucson 2024", price:31900, img:"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80", desc:"White • Automatic • Hybrid • SUV"},
+  {name:"Mazda CX-5 2024", price:32900, img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=80", desc:"Red • Automatic • Petrol • AWD"},
+  {name:"Jeep Wrangler 2024", price:41900, img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80", desc:"Green • 4WD • Petrol • Off-Road"}
 ];
-function renderCars(list){document.getElementById('carGrid').innerHTML=list.map((c,i)=>`<div class="car"><img src="https://images.unsplash.com/${c.img}?w=800"><div class="car-body"><span class="tag">✓ CLEAN TITLE</span> <span class="tag2">${c.city}</span><h3 style="margin-top:10px">${c.name}</h3><p class="meta">${c.miles} miles • Automatic</p><div style="display:flex;justify-content:space-between;align-items:center"><div class="price">$${c.price.toLocaleString()}</div><div style="font-size:12px;color:#6b7280;text-align:right">Deposit<br><b style="color:#111;font-size:14px">$500</b></div></div><button class="btn" onclick="selectCar('${c.name}',${c.price},500)">Reserve This Car →</button></div></div>`).join('')}
-renderCars(cars);
-function filterCars(){let q=document.getElementById('searchCar').value.toLowerCase();renderCars(cars.filter(c=>c.name.toLowerCase().includes(q)))}
-let selected=null, currentOTP="";
-function showPage(p){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');window.scrollTo(0,0)}
-function sendOTP(){let n=document.getElementById('regName').value,e=document.getElementById('regEmail').value,p=document.getElementById('regPass').value;if(!n||!e||!p){document.getElementById('regMsg').innerText='Please fill in your name, email, and password first.';return}if(!e.includes('@')){document.getElementById('regMsg').innerText='Please enter a valid email address.';return}currentOTP=Math.floor(100000+Math.random()*900000).toString();document.getElementById('otpArea').style.display='block';document.getElementById('regMsg').innerText='Sending OTP to '+e+'... Please check your inbox and spam.';document.getElementById('demoOtp').innerText='Demo code (if EmailJS not set up yet): '+currentOTP;try{emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{to_name:n,to_email:e,otp_code:currentOTP,from_name:"Star Bright Autos"}).then(()=>{document.getElementById('regMsg').innerText='OTP sent to '+e+'. Check your inbox / spam.'},()=>{document.getElementById('regMsg').innerText='OTP ready. EmailJS not connected yet, so use the demo code shown below.'});}catch(e){document.getElementById('regMsg').innerText='OTP ready. Use the demo code shown below until EmailJS is connected.'}}
-function verifyOTP(){let code=document.getElementById('otpInput').value;let n=document.getElementById('regName').value,e=document.getElementById('regEmail').value,p=document.getElementById('regPass').value;if(code!==currentOTP){document.getElementById('regMsg').innerText='Wrong OTP code. Please check your email and try again.';return}localStorage.setItem('sba_user',JSON.stringify({name:n,email:e,pass:p}));document.getElementById('regMsg').innerText='Email verified! Account created. Please login below to view cars.';document.getElementById('logEmail').value=e;}
-function login(){let e=document.getElementById('logEmail').value,p=document.getElementById('logPass').value;let u=JSON.parse(localStorage.getItem('sba_user')||'null');if(u&&u.email===e&&u.pass===p){document.getElementById('logMsg').innerText='Login successful. Welcome, '+u.name+'...';document.getElementById('welcomeText').innerText='Welcome, '+u.name;setTimeout(()=>showPage('cars'),700)}else{document.getElementById('logMsg').innerText='Email or password is incorrect. Please verify your OTP first.'}}
-function logout(){localStorage.removeItem('sba_user');showPage('account')}
-function selectCar(name,price,deposit){selected={name:name,price:price,deposit:deposit};document.getElementById('selectedCar').innerText='Selected Car: '+name;document.getElementById('totalPrice').innerText='$'+price.toLocaleString();document.getElementById('depositPrice').innerText='$'+deposit;document.getElementById('balancePrice').innerText='$'+(price-deposit).toLocaleString();showPage('checkout')}
-function payWithFlutterwave(){if(!selected){document.getElementById('payMsg').innerHTML='<div class="warning">Please select a car first.</div>';return}let u=JSON.parse(localStorage.getItem('sba_user')||'null');if(!u){document.getElementById('payMsg').innerHTML='<div class="warning">Please login before payment.</div>';showPage('account');return}FlutterwaveCheckout({public_key:FLW_PUBLIC_KEY,tx_ref:"SBA-"+Date.now(),amount:selected.deposit,currency:"USD",payment_options:"card,banktransfer,ussd",customer:{email:u.email,name:u.name},customizations:{title:"Star Bright Autos",description:"Deposit for "+selected.name},callback:function(d){document.getElementById('payMsg').innerHTML='<div class="success">Payment successful. Thank you, '+u.name+'. Your '+selected.name+' is now reserved. We will contact you within 24 hours.</div>';document.getElementById('orderText').innerText='Your Order: '+selected.name+' - Deposit Paid: $'+selected.deposit+' - Status: Reserved.'},onclose:function(){}})}
+const grid = document.getElementById('cars');
+cars.forEach(c=>{
+  grid.innerHTML += `
+  <div class="card">
+    <img src="${c.img}" alt="${c.name}">
+    <div class="card-body">
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <div class="price">$${c.price.toLocaleString()}</div>
+      <button class="buy" onclick="openLogin()">Pay Now / Buy</button>
+    </div>
+  </div>`;
+});
+function openLogin(){ document.getElementById('loginModal').classList.add('open'); }
+function closeLogin(){ document.getElementById('loginModal').classList.remove('open'); }
+let currentOTP = "";
+async function sendOTPClick(){
+  const email = document.getElementById('emailInput').value.trim();
+  if(!email || !email.includes('@')){ alert('Please enter a valid email'); return; }
+  document.getElementById('loginMsg').textContent = 'Sending OTP... check your email';
+  currentOTP = Math.floor(100000 + Math.random()*900000).toString();
+  localStorage.setItem('starbright_otp', currentOTP);
+  localStorage.setItem('starbright_otp_email', email);
+  try{
+    await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      to_email: email,
+      to_name: email,
+      otp_code: currentOTP,
+      from_name: "Star Bright Autos"
+    });
+    document.getElementById('otpSection').style.display = 'block';
+    document.getElementById('loginMsg').textContent = 'OTP sent to ' + email + '. Check inbox / spam.';
+  }catch(e){
+    document.getElementById('loginMsg').textContent = 'Failed to send. Try again.';
+  }
+}
+function verifyOTP(){
+  const entered = document.getElementById('otpInput').value.trim();
+  if(entered === currentOTP && entered !== ""){
+    alert('Login successful! Welcome to Star Bright Autos');
+    closeLogin();
+    localStorage.setItem('starbright_logged_in','yes');
+  } else {
+    alert('Wrong code. Check your email and try again.');
+  }
+}
 </script>
 </body>
 </html>
