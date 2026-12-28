@@ -11,10 +11,9 @@ body{background:#f5f6f8;color:#10141d}
 header{background:#fff;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .logo{display:flex;gap:10px;align-items:center}.logo-icon{width:44px;height:44px;background:#e9b92e;border-radius:12px;display:grid;place-items:center;font-size:26px}
 .logo h1{font-size:18px}.logo small{font-size:10px;letter-spacing:2px;color:#888}
-.btn{border:none;border-radius:8px;padding:12px 19px;font-weight:800;cursor:pointer}.btn-dark{background:#10141d;color:#fff}.btn-gold{background:#e9b92e;color:#111}.btn-outline{background:#fff;border:1px solid #ddd}
+.btn{border:none;border-radius:8px;padding:12px 19px;font-weight:800;cursor:pointer}.btn-dark{background:#10141d;color:#fff}.btn-gold{background:#e9b92e;color:#111}
 .topbar{background:#10141d;color:#fff;text-align:center;padding:9px;font-size:12px}.topbar b{color:#e9b92e}
-/* SIGNUP FIRST PAGE */
-.welcome{max-width:1100px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.welcome{max-width:1100px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .welcome-card{background:#10141d;color:#fff;border-radius:18px;padding:28px}
 .welcome-card h2{font-size:42px;line-height:1.05}.welcome-card h2 span{color:#e9b92e}.welcome-card p{color:#d3d8e0;margin:14px 0}
 .signup-card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
@@ -25,7 +24,7 @@ header{background:#fff;padding:14px 6%;display:flex;justify-content:space-betwee
 .play-big{width:100%;padding:14px;border:none;border-radius:10px;background:#1DB954;color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
 .section{max-width:1250px;margin:auto;padding:50px 20px}.section h2{text-align:center;font-size:32px}.section p{text-align:center;color:#666;margin:8px 0 20px}
 .tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}.search{padding:12px;border:1px solid #ddd;border-radius:9px;width:280px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{background:#fff;border:1px solid #ddd;border-radius:30px;padding:9px 16px;font-weight:800;cursor:pointer}.filter-btn.active{background:#10141d;color:#fff}
-.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.car-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}.car-image{height:220px;position:relative}.car-image img{width:100%;height:100%;object-fit:cover}.cat{position:absolute;top:12px;left:12px;background:#e9b92e;padding:5px 10px;border-radius:5px;font-size:10px;font-weight:900}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.car-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}.car-image{height:220px;position:relative;background:#ddd}.car-image img{width:100%;height:100%;object-fit:cover}.cat{position:absolute;top:12px;left:12px;background:#e9b92e;padding:5px 10px;border-radius:5px;font-size:10px;font-weight:900}
 .car-info{padding:18px}.car-info h3{font-size:17px}.desc{color:#888;font-size:12px}.price{font-size:24px;font-weight:900;margin:12px 0 2px}.dep{color:#b08414;font-size:12px;font-weight:800}
 .two-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two-btns button{padding:13px;border:none;border-radius:8px;font-weight:900;cursor:pointer}.reserve{background:#e9b92e}.buy{background:#10141d;color:#fff}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;justify-content:center;align-items:center;padding:15px}.modal.open{display:flex}.modal-box{background:#fff;width:100%;max-width:470px;padding:26px;border-radius:17px;max-height:92vh;overflow:auto}.modal-box input,.modal-box select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:7px 0}.modal-box label{font-size:12px;font-weight:800}
@@ -36,141 +35,56 @@ footer{background:#0b1019;color:#fff;padding:35px 6%;text-align:center;font-size
 <body>
 <div class="topbar">🎵 BABY I'M BACK - The Kid LAROI • ✦ <b>$500 GIFT CARD</b> • FIRST 50 BUYERS</div>
 <header><div class="logo"><div class="logo-icon">★</div><div><h1>STAR BRIGHT AUTOS</h1><small>TEXAS • WORLDWIDE</small></div></div><div id="headerUser"></div></header>
-
-<!-- PAGE 1: SIGN UP FIRST + SONG -->
-<div id="signupPage">
-<div class="welcome">
-<div class="welcome-card">
-<h2>Drive Your Dream.<br><span>Anywhere In The World.</span></h2>
-<p>Sign up free to unlock all 28 premium Texas cars. Then you can reserve for $500 or pay full price.</p>
-<p>✓ Video Inspection &nbsp; ✓ Worldwide Shipping &nbsp; ✓ Secure Payment via Flutterwave</p>
-<div class="music-box">
-<h3>🎵 Now Playing</h3>
-<p><b>BABY I'M BACK</b> - The Kid LAROI • 2:51</p>
-<!-- SONG - TAP PLAY TO START - phones block auto-play -->
-<iframe id="songPlayer" style="border-radius:12px" src="https://open.spotify.com/embed/track/7ouMYWpwJ422jRcDASZB7x" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-<button class="play-big" onclick="playSong()">▶ TAP TO PLAY SONG 🎵</button>
-<p style="font-size:12px;margin-top:8px">Song not playing? Tap Play on the Spotify player above, or <a href="https://open.spotify.com/search/BABY%20I%27M%20BACK%20The%20Kid%20LAROI" target="_blank" style="color:#b78b19;font-weight:800">Open in Spotify →</a></p>
-</div>
-</div>
-<div class="signup-card">
-<h3>🔓 Create Your Account</h3>
-<p>Sign up to unlock cars. No OTP. Takes 10 seconds.</p>
-<label>Full Name</label><input id="suName" placeholder="Enter your full name">
-<label>Email Address</label><input id="suEmail" type="email" placeholder="Enter your email">
-<label>WhatsApp Number</label><input id="suPhone" type="tel" placeholder="Your WhatsApp number">
-<button class="full-btn" onclick="doSignup()">Create Account & View Cars →</button>
-<p id="signupError" style="color:red;font-size:13px;margin-top:8px"></p>
-<p style="font-size:12px;margin-top:10px">After sign up, you will be taken straight to the cars page.</p>
-</div>
-</div>
-</div>
-
-<!-- PAGE 2: CARS - ONLY AFTER SIGN UP -->
-<div id="carsPage" style="display:none">
-<section class="section" id="inventory">
-<h2 id="welcomeTitle">Explore Our Premium Vehicles</h2>
-<p>Reserve for $500 or pay full price. All payments via Flutterwave.</p>
-<div class="tools"><input class="search" id="searchInput" placeholder="Search car..." oninput="applyFilters()"><div class="filters"><button class="filter-btn active" onclick="filterCars('All',this)">All Cars</button><button class="filter-btn" onclick="filterCars('SUV',this)">SUV</button><button class="filter-btn" onclick="filterCars('Electric',this)">Electric</button><button class="filter-btn" onclick="filterCars('Luxury',this)">Luxury</button><button class="filter-btn" onclick="filterCars('Pickup',this)">Pickup</button></div></div>
-<div id="carCount" style="color:#888;font-size:13px;margin-bottom:12px"></div>
-<div class="cars" id="cars"></div>
-</section>
-<div style="max-width:1100px;margin:0 auto 30px;padding:0 16px"><div class="music-box" style="box-shadow:0 5px 20px rgba(0,0,0,.06)"><b>🎵 Still Playing: BABY I'M BACK - The Kid LAROI</b> <button class="btn btn-gold" style="float:right" onclick="playSong()">▶ Play Song</button></div></div>
-</div>
-
+<div id="signupPage"><div class="welcome"><div class="welcome-card"><h2>Drive Your Dream.<br><span>Anywhere In The World.</span></h2><p>Sign up free to unlock all 28 premium Texas cars. Then you can reserve for $500 or pay full price.</p><p>✓ Video Inspection &nbsp; ✓ Worldwide Shipping &nbsp; ✓ Secure Payment via Flutterwave</p><div class="music-box"><h3>🎵 Now Playing</h3><p><b>BABY I'M BACK</b> - The Kid LAROI • 2:51</p><iframe id="songPlayer" style="border-radius:12px" src="https://open.spotify.com/embed/track/7ouMYWpwJ422jRcDASZB7x" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><button class="play-big" onclick="playSong()">▶ TAP TO PLAY SONG 🎵</button><p style="font-size:12px;margin-top:8px">Tap Play on Spotify player. Phones block auto-play. Or <a href="https://open.spotify.com/search/BABY%20I%27M%20BACK%20The%20Kid%20LAROI" target="_blank" style="color:#b78b19;font-weight:800">Open in Spotify →</a></p></div></div><div class="signup-card"><h3>🔓 Create Your Account</h3><p>Sign up to unlock cars. No OTP. Takes 10 seconds.</p><label>Full Name</label><input id="suName" placeholder="Enter your full name"><label>Email Address</label><input id="suEmail" type="email" placeholder="Enter your email"><label>WhatsApp Number</label><input id="suPhone" type="tel" placeholder="Your WhatsApp number"><button class="full-btn" onclick="doSignup()">Create Account & View Cars →</button><p id="signupError" style="color:red;font-size:13px;margin-top:8px"></p><p style="font-size:12px;margin-top:10px">After sign up, you will be taken straight to the cars page.</p></div></div></div>
+<div id="carsPage" style="display:none"><section class="section" id="inventory"><h2 id="welcomeTitle">Explore Our Premium Vehicles</h2><p>Reserve for $500 or pay full price. All payments via Flutterwave.</p><div class="tools"><input class="search" id="searchInput" placeholder="Search car..." oninput="applyFilters()"><div class="filters"><button class="filter-btn active" onclick="filterCars('All',this)">All Cars</button><button class="filter-btn" onclick="filterCars('SUV',this)">SUV</button><button class="filter-btn" onclick="filterCars('Electric',this)">Electric</button><button class="filter-btn" onclick="filterCars('Luxury',this)">Luxury</button><button class="filter-btn" onclick="filterCars('Pickup',this)">Pickup</button></div></div><div id="carCount" style="color:#888;font-size:13px;margin-bottom:12px"></div><div class="cars" id="cars"></div></section><div style="max-width:1100px;margin:0 auto 30px;padding:0 16px"><div class="music-box" style="box-shadow:0 5px 20px rgba(0,0,0,.06)"><b>🎵 Still Playing: BABY I'M BACK - The Kid LAROI</b> <button class="btn btn-gold" style="float:right" onclick="playSong()">▶ Play Song</button></div></div></div>
 <footer>© 2026 Star Bright Autos • Texas, USA • Worldwide Delivery • <span onclick="logout()" style="cursor:pointer;color:#e9b92e">Logout / Switch Account</span></footer>
-
-<!-- PAYMENT MODAL -->
 <div class="modal" id="payModal"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="payTitle">Pay / Reserve</h3><button onclick="closeModal('payModal')" style="border:none;background:none;font-size:26px;cursor:pointer">×</button></div><p id="payDesc"></p><label>Select Vehicle</label><select id="payCar"></select><label>Payment Type</label><select id="paymentType"><option value="deposit">Reserve - $500 Deposit</option><option value="full">Pay Full Price</option></select><label>Full Name</label><input id="payName" placeholder="Your full name"><label>Email</label><input id="payEmail" type="email" placeholder="Email for receipt"><label>Phone / WhatsApp</label><input id="payPhone" placeholder="Your phone"><button class="full-btn" onclick="payWithFlutterwave()">💳 Continue To Secure Payment →</button><p style="font-size:12px;color:#666;margin-top:10px">Payments via Flutterwave - Card, Bank Transfer, USSD. Test Mode for now.</p></div></div>
-
 <script>
 const cars=[
-{name:"Audi S5 2023",price:42500,cat:"Luxury",img:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80",desc:"Black • Automatic • Petrol • Sport"},
-{name:"Toyota Land Cruiser Prado 2024",price:68500,cat:"SUV",img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&q=80",desc:"White • 4WD • Diesel • 7 Seats"},
-{name:"Lamborghini Urus 2023",price:215000,cat:"Luxury",img:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",desc:"Green • Automatic • V8"},
-{name:"Tesla Model Y 2025",price:48900,cat:"Electric",img:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&q=80",desc:"Black • Electric • Autopilot"},
-{name:"Toyota Highlander 2024",price:45900,cat:"SUV",img:"https://images.unsplash.com/photo-1583267746897-2cf415887172?w=800&q=80",desc:"Red • Automatic • 7 Seats"},
-{name:"Toyota Corolla 2023",price:23500,cat:"SUV",img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=80",desc:"White • Hybrid • Automatic"},
-{name:"Tesla Model Y 2024",price:46500,cat:"Electric",img:"https://images.unsplash.com/photo-1617788138017-80ad40651399?w=800&q=80",desc:"White • Electric • Long Range"},
-{name:"Chevrolet Trailblazer 2024",price:27900,cat:"SUV",img:"https://images.unsplash.com/photo-1493238792000-8113da705763?w=800&q=80",desc:"White • Automatic • SUV"},
-{name:"Toyota Tacoma 2024",price:38900,cat:"Pickup",img:"https://images.unsplash.com/photo-1559416523-140ddc3d9c77?w=800&q=80",desc:"Red • 4WD • Pickup"},
-{name:"Changan CS35 Plus 2024",price:21500,cat:"SUV",img:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=80",desc:"Red • Automatic • SUV"},
-{name:"Lexus NX 350 2024",price:52900,cat:"Luxury",img:"https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=800&q=80",desc:"Red • Hybrid • Luxury"},
-{name:"Mercedes C63 AMG 2023",price:78500,cat:"Luxury",img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800&q=80",desc:"White • Automatic • AMG"},
-{name:"Mercedes GLC Coupe 2023",price:71900,cat:"Luxury",img:"https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=800&q=80",desc:"Black • Automatic • AMG"},
-{name:"Audi RS7 Sportback 2023",price:118000,cat:"Luxury",img:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=80",desc:"Grey • Automatic • V8"},
-{name:"Lamborghini Huracan EVO 2023",price:245000,cat:"Luxury",img:"https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800&q=80",desc:"Grey • Automatic • V10"},
-{name:"Toyota Hilux 2024",price:39500,cat:"Pickup",img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80",desc:"Silver • 4WD • Diesel"},
-{name:"Chevrolet Tracker 2024",price:24900,cat:"SUV",img:"https://images.unsplash.com/photo-1535732820275-9ffd998cac22?w=800&q=80",desc:"Black • Automatic • SUV"},
-{name:"Toyota Highlander 2023",price:42900,cat:"SUV",img:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&q=80",desc:"Grey • Automatic • 7 Seats"},
-{name:"BMW X5 2024",price:68900,cat:"Luxury",img:"https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80",desc:"Black • Automatic • AWD"},
-{name:"Range Rover Sport 2024",price:89900,cat:"Luxury",img:"https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&q=80",desc:"White • Automatic • Luxury"},
-{name:"Ford Mustang GT 2024",price:45900,cat:"Luxury",img:"https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=800&q=80",desc:"Red • Automatic • V8"},
-{name:"Porsche 911 Carrera 2023",price:129000,cat:"Luxury",img:"https://images.unsplash.com/photo-1542362567-b07e54358753?w=800&q=80",desc:"Yellow • Automatic • Sport"},
-{name:"Honda Accord 2024",price:29900,cat:"SUV",img:"https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800&q=80",desc:"Silver • Automatic • Hybrid"},
-{name:"Nissan Altima 2024",price:26900,cat:"SUV",img:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800&q=80",desc:"Blue • Automatic • Petrol"},
-{name:"Kia Sorento 2024",price:34900,cat:"SUV",img:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=800&q=80",desc:"Grey • Automatic • 7 Seats"},
-{name:"Hyundai Tucson 2024",price:31900,cat:"SUV",img:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800&q=80",desc:"White • Hybrid • SUV"},
-{name:"Mazda CX-5 2024",price:32900,cat:"SUV",img:"https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800&q=80",desc:"Red • Automatic • AWD"},
-{name:"Jeep Wrangler 2024",price:41900,cat:"SUV",img:"https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=800&q=80",desc:"Green • 4WD • Off-Road"}
+{name:"Audi S5 2023",price:42500,cat:"Luxury",img:"https://imgcdn.lotlinx.com/vdn/2008185/audi_s5%20sportback_2023_WAUC4CF52PA062832_2008185_2572424784.jpg",desc:"Grey • Automatic • Petrol • Sport"},
+{name:"Toyota Land Cruiser Prado 2024",price:68500,cat:"SUV",img:"https://cdn-i.formacar.com/s_800x800,fit_outside,f_webp/http://s3/sales-numbers/results/2025/07/28/0a0006a4-9807-1700-8198-50cf161b6f02_adf51d02-642b-410a-8feb-c64d7a99edd5_photo_/9MSOLDJ2WO.jpg",desc:"White • 4WD • Diesel • 7 Seats"},
+{name:"Lamborghini Urus 2023",price:215000,cat:"Luxury",img:"https://assets.carandclassic.com/uploads/new/22913253/2022-lamborghini-urus-6877bb9fe52bc.jpg?fit=crop&h=600&ixlib=php-4.1.0&q=85&w=800&s=e5f9fd6b08a24e7f7336b84e6161ab43",desc:"Grey • Automatic • V8 SUV"},
+{name:"Tesla Model Y 2025",price:48900,cat:"Electric",img:"https://ymimg1.b8cdn.com/resized/used_car/2026/2/25/2093409/pictures/16266899/listing_main_69932ed8e249e_2508324.jpeg",desc:"Grey • Electric • Autopilot"},
+{name:"Toyota Highlander 2024",price:45900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb1889ae59340ef2acec47bad977e4450a/3006/14093886/1/Toyota-Highlander%20Hybrid-2024.jpg",desc:"Grey • Automatic • 7 Seats"},
+{name:"Toyota Corolla 2023",price:23500,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb6a915fe35232e/5053/14097302/1/Toyota-Corolla-2023.jpg",desc:"Silver • Hybrid • Automatic Sedan"},
+{name:"Tesla Model Y 2024",price:46500,cat:"Electric",img:"https://images.finncdn.no/dynamic/default/item/478646233/fd8ba2e6-d9db-4f95-ae53-d818368d0f8f",desc:"White • Electric • Long Range"},
+{name:"Chevrolet Trailblazer 2024",price:27900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/s821f93f0de1b245f95d38bd496e7883a1/4996/14375243/7/Chevrolet-TrailBlazer-2024.jpg",desc:"White • Automatic • Compact SUV"},
+{name:"Toyota Tacoma 2024",price:38900,cat:"Pickup",img:"https://en.shiftdelete.net/wp-content/uploads/2024/08/toyota-is-recalling-thousands-of-vehicles-for-an-interesting-reason-2-1024x576.jpg",desc:"Red • 4WD • Pickup Truck"},
+{name:"Changan CS35 Plus 2024",price:21500,cat:"SUV",img:"https://gossipvehiculo.com/wp-content/uploads/2021/11/0-22.jpg",desc:"Red • Automatic • Compact SUV"},
+{name:"Lexus NX 350 2024",price:52900,cat:"Luxury",img:"https://xelexusnhapkhau.com/wp-content/uploads/2025/05/lexus-nx-350-f-sport-2512285j33020.jpg",desc:"Black • Hybrid • Luxury SUV"},
+{name:"Mercedes C63 AMG 2023",price:78500,cat:"Luxury",img:"https://www.motorbeam.com/wp-content/uploads/2015-Mercedes-C63-AMG.jpg",desc:"White • Automatic • AMG Sedan"},
+{name:"Mercedes GLC Coupe 2023",price:71900,cat:"Luxury",img:"https://www.actualidadmotor.com/wp-content/uploads/2022/02/Mercedes-GLC-Coupe-2023-Portada-1024x614.jpg",desc:"Grey • Automatic • Luxury SUV"},
+{name:"Audi RS7 Sportback 2023",price:118000,cat:"Luxury",img:"https://images.dailyrevs.com/0000/v3/Audi/64ad07169318a9a55de8dc90/2023-rs7-sportback-performance-nardo-grey-audi-5rl7088gzdvxigqs.jpeg",desc:"Grey • Automatic • V8"},
+{name:"Lamborghini Huracan EVO 2023",price:245000,cat:"Luxury",img:"https://www.quotidianomotori.com/wp-content/uploads/2020/01/07/14/30/Lamborghini-Huracan-Evo-01.jpg",desc:"Grey • Automatic • V10"},
+{name:"Toyota Hilux 2024",price:39500,cat:"Pickup",img:"https://www.automachi.com/wp-content/uploads/2022/03/Toyota-Prodcution-volume-make-new-record-5.jpg",desc:"Dark • 4WD • Diesel Pickup"},
+{name:"Chevrolet Tracker 2024",price:24900,cat:"SUV",img:"https://gmauthority.com/blog/wp-content/uploads/2022/10/2023-Chevrolet-Tracker-Premier-Argentina-Exterior-002-front-three-quarter.jpg",desc:"Grey • Automatic • Compact SUV"},
+{name:"Toyota Highlander 2023",price:42900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb6b26883bad8eb/2511/14673425/2/Toyota-Highlander-2024.jpg",desc:"Grey • Automatic • 7 Seats"},
+{name:"BMW X5 2024",price:68900,cat:"Luxury",img:"https://imagescdn.d2cmedia.ca/mb3ce61d2fd16ac91903bf19f28e646ae2/4688/14797547/2/BMW-X5-2024.jpg",desc:"Black • Automatic • AWD SUV"},
+{name:"Range Rover Sport 2024",price:89900,cat:"Luxury",img:"https://assets.carandclassic.com/uploads/new/38901705/2024-land-rover-range-rover-sport-6b2691c3663ec.jpg?fit=fillmax&h=800&ixlib=php-4.1.0&q=85&w=800&s=bf6a6aa5345e9821788185f3fde6366e",desc:"Black • Automatic • Luxury SUV"},
+{name:"Ford Mustang GT 2024",price:45900,cat:"Luxury",img:"https://carsjade.com/wp-content/uploads/2023/03/2024-Mustang-GT.jpg",desc:"Grey-Blue • Automatic • V8"},
+{name:"Porsche 911 Carrera 2023",price:129000,cat:"Luxury",img:"https://www.lus.so/images/vehicles/2025-porsche-911-carrera-ps0037-01.webp",desc:"Silver • Automatic • Sport"},
+{name:"Honda Accord 2024",price:29900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb783e4656aeb1ad6a8004ec9f8a860dcc/246/14652529/1/Honda-Accord%20Hybrid-2024.jpg",desc:"Grey • Automatic • Hybrid Sedan"},
+{name:"Nissan Altima 2024",price:26900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb6a35189315b24/3755/13603134/1/Nissan-Altima-2024.jpg",desc:"White • Automatic • Petrol Sedan"},
+{name:"Kia Sorento 2024",price:34900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb6b2966cfe90e9/4101/14729223/1/Kia-Sorento-2024.jpg",desc:"Black • Automatic • 7 Seats SUV"},
+{name:"Hyundai Tucson 2024",price:31900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb17a35ef5c3af69c25c2c272b061a76bd/2717/14483814/1/Hyundai-Tucson%20Hybrid-2024.jpg",desc:"Blue • Hybrid • SUV"},
+{name:"Mazda CX-5 2024",price:32900,cat:"SUV",img:"https://imagescdn.d2cmedia.ca/mb6b124b5e53f84/1809/14427464/1/Mazda-CX_5-2024.jpg",desc:"Red • Automatic • AWD SUV"},
+{name:"Jeep Wrangler 2024",price:41900,cat:"SUV",img:"https://carnovo.com/wp-content/uploads/2023/11/jeep-wrangler-2024-2.jpg",desc:"Blue • 4WD • Off-Road"}
 ];
 let currentFilter='All';
-function playSong(){
-  // Phones block auto-play, so we open Spotify in same player + new tab as backup
-  document.getElementById('songPlayer').src="https://open.spotify.com/embed/track/7ouMYWpwJ422jRcDASZB7x?autoplay=1";
-  window.open("https://open.spotify.com/search/BABY%20I%27M%20BACK%20The%20Kid%20LAROI","_blank");
-  alert("Tap ▶ Play on the Spotify player - phones block auto-play, you must tap Play once. Song is BABY I'M BACK.");
-}
+function playSong(){document.getElementById('songPlayer').src="https://open.spotify.com/embed/track/7ouMYWpwJ422jRcDASZB7x?autoplay=1";window.open("https://open.spotify.com/search/BABY%20I%27M%20BACK%20The%20Kid%20LAROI","_blank");alert("Tap ▶ Play on the Spotify player - phones block auto-play, you must tap Play once.");}
 function isSignedUp(){try{return !!localStorage.getItem('sba_user');}catch(e){return false;}}
-function showPage(){
-  if(isSignedUp()){
-    var u=JSON.parse(localStorage.getItem('sba_user'));
-    document.getElementById('signupPage').style.display='none';
-    document.getElementById('carsPage').style.display='block';
-    document.getElementById('headerUser').innerHTML='<b>Hi, '+u.name+' 👋</b>';
-    document.getElementById('welcomeTitle').textContent='Welcome '+u.name+' - Explore Our Premium Vehicles';
-    renderCars(cars);
-  } else {
-    document.getElementById('signupPage').style.display='block';
-    document.getElementById('carsPage').style.display='none';
-    document.getElementById('headerUser').innerHTML='<button class="btn btn-dark" onclick="document.getElementById(\'suName\').focus()">Sign Up</button>';
-  }
-}
-function doSignup(){
-  var n=document.getElementById('suName').value.trim();
-  var em=document.getElementById('suEmail').value.trim();
-  var ph=document.getElementById('suPhone').value.trim();
-  var err=document.getElementById('signupError');
-  if(!n||!em||!ph){err.textContent='Please fill ALL 3: Name, Email and WhatsApp';alert('Please fill ALL 3: Name, Email and WhatsApp');return;}
-  try{localStorage.setItem('sba_user',JSON.stringify({name:n,email:em,phone:ph}));}catch(e){alert('Your browser blocked saving. Use Chrome, not in-app browser.');return;}
-  // Auto-fill payment form
-  document.getElementById('payName').value=n;document.getElementById('payEmail').value=em;document.getElementById('payPhone').value=ph;
-  alert('Welcome '+n+'! Taking you to cars now 🎉');
-  showPage();
-  document.getElementById('inventory').scrollIntoView({behavior:'smooth'});
-}
+function showPage(){if(isSignedUp()){var u=JSON.parse(localStorage.getItem('sba_user'));document.getElementById('signupPage').style.display='none';document.getElementById('carsPage').style.display='block';document.getElementById('headerUser').innerHTML='<b>Hi, '+u.name+' 👋</b>';document.getElementById('welcomeTitle').textContent='Welcome '+u.name+' - Explore Our Premium Vehicles';renderCars(cars);}else{document.getElementById('signupPage').style.display='block';document.getElementById('carsPage').style.display='none';document.getElementById('headerUser').innerHTML='<button class="btn btn-dark" onclick="document.getElementById(\'suName\').focus()">Sign Up</button>';}}
+function doSignup(){var n=document.getElementById('suName').value.trim();var em=document.getElementById('suEmail').value.trim();var ph=document.getElementById('suPhone').value.trim();var err=document.getElementById('signupError');if(!n||!em||!ph){err.textContent='Please fill ALL 3: Name, Email and WhatsApp';alert('Please fill ALL 3: Name, Email and WhatsApp');return;}try{localStorage.setItem('sba_user',JSON.stringify({name:n,email:em,phone:ph}));}catch(e){alert('Your browser blocked saving. Use Chrome.');return;}document.getElementById('payName').value=n;document.getElementById('payEmail').value=em;document.getElementById('payPhone').value=ph;alert('Welcome '+n+'! Taking you to cars now 🎉');showPage();document.getElementById('inventory').scrollIntoView({behavior:'smooth'});}
 function logout(){localStorage.removeItem('sba_user');showPage();window.scrollTo(0,0);}
 function renderCars(list){document.getElementById('carCount').textContent='Showing '+list.length+' vehicles';document.getElementById('cars').innerHTML=list.map(c=>`<div class="car-card"><div class="car-image"><img src="${c.img}" onerror="this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80'"><span class="cat">${c.cat.toUpperCase()}</span></div><div class="car-info"><h3>${c.name}</h3><p class="desc">${c.desc}</p><div class="price">$${c.price.toLocaleString()}</div><div class="dep">Reserve $500 • Or Pay Full</div><div class="two-btns"><button class="reserve" onclick="openPay('${c.name}','deposit')">Reserve $500</button><button class="buy" onclick="openPay('${c.name}','full')">Buy Full Price</button></div></div></div>`).join('');}
 function applyFilters(){var q=document.getElementById('searchInput').value.toLowerCase();renderCars(cars.filter(c=>(currentFilter==='All'||c.cat===currentFilter)&&c.name.toLowerCase().includes(q)));}
 function filterCars(cat,btn){currentFilter=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();}
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
-function openPay(name,type){
-  var sel=document.getElementById('payCar');sel.innerHTML=cars.map(c=>`<option value="${c.name}" ${c.name===name?'selected':''}>${c.name} - $${c.price.toLocaleString()}</option>`).join('');
-  document.getElementById('paymentType').value=type;
-  var car=cars.find(c=>c.name===name);
-  document.getElementById('payTitle').textContent=type==='deposit'?'Reserve - $500':'Buy Full Price - $'+car.price.toLocaleString();
-  document.getElementById('payDesc').textContent=type==='deposit'?'Reserve '+car.name+' for $500. Balance later after video inspection.':'Pay full price for '+car.name+'.';
-  openModal('payModal');
-}
+function openPay(name,type){var sel=document.getElementById('payCar');sel.innerHTML=cars.map(c=>`<option value="${c.name}" ${c.name===name?'selected':''}>${c.name} - $${c.price.toLocaleString()}</option>`).join('');document.getElementById('paymentType').value=type;var car=cars.find(c=>c.name===name);document.getElementById('payTitle').textContent=type==='deposit'?'Reserve - $500':'Buy Full Price - $'+car.price.toLocaleString();document.getElementById('payDesc').textContent=type==='deposit'?'Reserve '+car.name+' for $500. Balance later after video inspection.':'Pay full price for '+car.name+'.';openModal('payModal');}
 document.getElementById('payCar').innerHTML=cars.map(c=>`<option value="${c.name}">${c.name} - $${c.price.toLocaleString()}</option>`).join('');
 const FLUTTERWAVE_PUBLIC_KEY="FLWPUBK_TEST-ec0b0e43a70a14694e3481ee79006da2-X";
-function payWithFlutterwave(){
-  var carName=document.getElementById('payCar').value;var car=cars.find(c=>c.name===carName);var type=document.getElementById('paymentType').value;var amount=type==='deposit'?500:car.price;
-  var name=document.getElementById('payName').value.trim();var email=document.getElementById('payEmail').value.trim();var phone=document.getElementById('payPhone').value.trim();
-  if(!name||!email){alert('Please fill Name and Email');return;}
-  FlutterwaveCheckout({public_key:FLUTTERWAVE_PUBLIC_KEY,tx_ref:"SBA-"+Date.now(),amount:amount,currency:"USD",payment_options:"card, banktransfer, ussd, account",customer:{email:email,name:name,phonenumber:phone},customizations:{title:"Star Bright Autos",description:(type==='deposit'?'Reserve $500 for ':'Full payment for ')+car.name},callback:function(data){alert('Payment '+data.status+'! Thank you '+name+' for '+car.name);closeModal('payModal');},onclose:function(){}});
-}
+function payWithFlutterwave(){var carName=document.getElementById('payCar').value;var car=cars.find(c=>c.name===carName);var type=document.getElementById('paymentType').value;var amount=type==='deposit'?500:car.price;var name=document.getElementById('payName').value.trim();var email=document.getElementById('payEmail').value.trim();var phone=document.getElementById('payPhone').value.trim();if(!name||!email){alert('Please fill Name and Email');return;}FlutterwaveCheckout({public_key:FLUTTERWAVE_PUBLIC_KEY,tx_ref:"SBA-"+Date.now(),amount:amount,currency:"USD",payment_options:"card, banktransfer, ussd, account",customer:{email:email,name:name,phonenumber:phone},customizations:{title:"Star Bright Autos",description:(type==='deposit'?'Reserve $500 for ':'Full payment for ')+car.name},callback:function(data){alert('Payment '+data.status+'! Thank you '+name+' for '+car.name);closeModal('payModal');},onclose:function(){}});}
 showPage();
 </script>
 </body>
