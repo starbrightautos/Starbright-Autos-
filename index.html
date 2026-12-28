@@ -3,64 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Star Bright Autos</title>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<title>Star Bright Autos - Texas • Worldwide</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:#fff}
-header{background:#111;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header h1{font-size:22px} header h1 span{color:#f5c518}
-button{cursor:pointer;border:0;border-radius:10px}
-.music-btn{background:#f5c518;padding:10px 14px;font-weight:800}
-.hero{background:linear-gradient(180deg,#111,#1a1a1a);padding:36px 20px;text-align:center}
-.hero h2{font-size:30px}.hero p{opacity:.75;margin-top:8px}
-.cars{display:none;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding:20px;max-width:1200px;margin:auto}
-.cars.show{display:grid}
-.card{background:#fff;color:#111;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+body{background:#0b1220;color:#fff}
+header{background:#0b1220;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px}
+.star{width:48px;height:48px;background:#f5c518;border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:26px;color:#0b1220}
+.logo h1{font-size:20px;line-height:1.1}.logo small{color:#f5c518;letter-spacing:2px;font-size:12px}
+.logout{background:#fff;color:#111;padding:10px 18px;border:0;border-radius:20px;font-weight:800;cursor:pointer}
+.music{padding:16px}
+.music p{font-weight:800;margin-bottom:10px}
+.music iframe{width:100%;height:152px;border:0;border-radius:12px;background:#000}
+.gift{background:#f5c518;color:#111;display:inline-block;padding:10px 16px;border-radius:20px;font-weight:800;margin:14px 16px 0;font-size:14px}
+.hero{padding:10px 16px 26px;background:linear-gradient(180deg,rgba(0,0,0,.3),#0b1220),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80');background-size:cover;background-position:center}
+.hero h2{font-size:42px;line-height:1.05;margin-top:14px}
+.hero h2 span{color:#f5c518}
+.hero p{margin-top:14px;line-height:1.5;opacity:.9;max-width:600px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:16px;max-width:1200px;margin:auto}
+.card{background:#fff;color:#111;border-radius:16px;overflow:hidden}
 .card img{width:100%;height:220px;object-fit:cover;display:block}
-.card-body{padding:16px}.price{font-weight:800;font-size:20px;margin:8px 0;color:#0a7a42}
-.buy{width:100%;background:#111;color:#fff;padding:12px;margin-top:10px;font-weight:700}
-.buy:hover{background:#f5c518;color:#111}
-#gate{position:fixed;inset:0;background:#111;z-index:50;display:flex;justify-content:center;align-items:center;padding:16px}
-.gate-box{background:#1c1c1c;width:100%;max-width:420px;border-radius:18px;padding:26px;text-align:center;border:1px solid #333}
-.gate-box h1{font-size:28px;margin-bottom:6px}.gate-box h1 span{color:#f5c518}
-.gate-box p{opacity:.7;font-size:14px;margin-bottom:16px}
-.gate-box input{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#111;color:#fff}
-.primary{width:100%;background:#f5c518;padding:13px;font-weight:800;margin-top:10px;border-radius:10px}
-.note{font-size:13px;color:#aaa;margin-top:12px}
+.card-body{padding:14px}.price{font-weight:800;font-size:20px;margin:8px 0;color:#0a7a42}
+.buy{width:100%;background:#111;color:#fff;padding:12px;border:0;border-radius:8px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
-<audio id="bgMusic" loop>
-  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-</audio>
 <header>
-  <h1>STAR BRIGHT <span>AUTOS</span></h1>
-  <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Play Song</button>
+  <div class="logo"><div class="star">★</div><div><h1>STAR BRIGHT AUTOS</h1><small>TEXAS • WORLDWIDE</small></div></div>
+  <button class="logout" onclick="alert('Logged out')">Logout</button>
 </header>
+
+<div class="music">
+  <p>🎵 Now Playing: BABY I'M BACK - The Kid LAROI</p>
+  <!-- PASTE YOUR NEW SPOTIFY EMBED HERE - see note below -->
+  <iframe src="https://open.spotify.com/embed/track/6b1tqD8JtYk3x9Z8X1a2b3c?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <p style="font-weight:400;font-size:13px;opacity:.7;margin-top:8px">Tap Play above to listen on Spotify.</p>
+</div>
+
+<div class="gift">✦ $500 GIFT CARD • FIRST 50 BUYERS</div>
+
 <div class="hero">
-  <h2>Clean Cars. Real Pictures. Best Prices.</h2>
-  <p>Login first with OTP, then see all 28 cars.</p>
+  <h2>Premium Texas<br>Cars.<br><span>Delivered To Your<br>Country.</span></h2>
+  <p>Inspected, clean-title cars from Texas. Reserve with a small deposit, inspect by video call, then we ship to you.</p>
 </div>
+
 <div class="cars" id="cars"></div>
-<div id="gate">
-  <div class="gate-box">
-    <h1>STAR BRIGHT <span>AUTOS</span></h1>
-    <p>Login with your email to see our cars</p>
-    <input id="emailInput" type="email" placeholder="Enter your email">
-    <button class="primary" onclick="sendOTPClick()">Send OTP Code</button>
-    <div id="otpSection" style="display:none">
-      <input id="otpInput" type="text" placeholder="Enter 6-digit OTP" maxlength="6">
-      <button class="primary" onclick="verifyOTP()">Verify & Enter</button>
-    </div>
-    <p class="note" id="loginMsg">OTP will be sent to your email.</p>
-    <button class="primary" onclick="toggleMusic()" style="background:#333;color:#fff">▶ Play Song</button>
-  </div>
-</div>
+
 <script>
-emailjs.init("xS8jrLGLe4ivb7M4k");
-const SERVICE_ID = "service_ssgks16";
-const TEMPLATE_ID = "template_1c0d5vg";
 const cars = [
   {name:"Audi S5 2023", price:42500, img:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80", desc:"Black • Automatic • Petrol"},
   {name:"Toyota Land Cruiser Prado 2024", price:68500, img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80", desc:"White • 4WD • Diesel • 7 Seats"},
@@ -93,39 +82,8 @@ const cars = [
 ];
 const grid = document.getElementById('cars');
 cars.forEach(c=>{
-  grid.innerHTML += `<div class="card"><img src="${c.img}" alt="${c.name}"><div class="card-body"><h3>${c.name}</h3><p>${c.desc}</p><div class="price">$${c.price.toLocaleString()}</div><button class="buy">Pay Now / Buy</button></div></div>`;
+  grid.innerHTML += `<div class="card"><img src="${c.img}"><div class="card-body"><h3>${c.name}</h3><p>${c.desc}</p><div class="price">$${c.price.toLocaleString()}</div><button class="buy">Pay Now / Buy</button></div></div>`;
 });
-let playing = false;
-function toggleMusic(){
-  const m = document.getElementById('bgMusic');
-  const b = document.getElementById('musicBtn');
-  if(!playing){ m.play(); playing=true; b.textContent='⏸ Pause Song'; }
-  else{ m.pause(); playing=false; b.textContent='▶ Play Song'; }
-}
-let currentOTP = "";
-async function sendOTPClick(){
-  const email = document.getElementById('emailInput').value.trim();
-  if(!email || !email.includes('@')){ alert('Enter valid email'); return; }
-  document.getElementById('loginMsg').textContent = 'Sending OTP...';
-  currentOTP = Math.floor(100000 + Math.random()*900000).toString();
-  localStorage.setItem('starbright_otp', currentOTP);
-  try{
-    await emailjs.send(SERVICE_ID, TEMPLATE_ID, {to_email:email, to_name:email, otp_code:currentOTP, from_name:"Star Bright Autos"});
-    document.getElementById('otpSection').style.display='block';
-    document.getElementById('loginMsg').textContent = 'OTP sent to '+email+'. Check inbox / spam.';
-  }catch(e){
-    document.getElementById('loginMsg').textContent = 'Failed: ' + (e.text||e.message||'Check EmailJS Gmail is Connected');
-    alert('EmailJS Error: ' + (e.text||e.message));
-  }
-}
-function verifyOTP(){
-  const entered = document.getElementById('otpInput').value.trim();
-  if(entered === currentOTP && entered !== ""){
-    document.getElementById('gate').style.display='none';
-    document.getElementById('cars').classList.add('show');
-    alert('Welcome to Star Bright Autos!');
-  } else { alert('Wrong code. Check your email.'); }
-}
 </script>
 </body>
 </html>
