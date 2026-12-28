@@ -21,7 +21,6 @@ button{cursor:pointer;border:0;border-radius:10px}
 .card-body{padding:16px}.price{font-weight:800;font-size:20px;margin:8px 0;color:#0a7a42}
 .buy{width:100%;background:#111;color:#fff;padding:12px;margin-top:10px;font-weight:700}
 .buy:hover{background:#f5c518;color:#111}
-/* LOGIN GATE - covers everything first */
 #gate{position:fixed;inset:0;background:#111;z-index:50;display:flex;justify-content:center;align-items:center;padding:16px}
 .gate-box{background:#1c1c1c;width:100%;max-width:420px;border-radius:18px;padding:26px;text-align:center;border:1px solid #333}
 .gate-box h1{font-size:28px;margin-bottom:6px}.gate-box h1 span{color:#f5c518}
@@ -32,25 +31,18 @@ button{cursor:pointer;border:0;border-radius:10px}
 </style>
 </head>
 <body>
-
-<!-- SONG -->
 <audio id="bgMusic" loop>
   <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
 </audio>
-
 <header>
   <h1>STAR BRIGHT <span>AUTOS</span></h1>
   <button class="music-btn" onclick="toggleMusic()" id="musicBtn">▶ Play Song</button>
 </header>
-
 <div class="hero">
   <h2>Clean Cars. Real Pictures. Best Prices.</h2>
   <p>Login first with OTP, then see all 28 cars.</p>
 </div>
-
 <div class="cars" id="cars"></div>
-
-<!-- LOGIN FIRST GATE -->
 <div id="gate">
   <div class="gate-box">
     <h1>STAR BRIGHT <span>AUTOS</span></h1>
@@ -65,13 +57,10 @@ button{cursor:pointer;border:0;border-radius:10px}
     <button class="primary" onclick="toggleMusic()" style="background:#333;color:#fff">▶ Play Song</button>
   </div>
 </div>
-
 <script>
 emailjs.init("xS8jrLGLe4ivb7M4k");
 const SERVICE_ID = "service_ssgks16";
-const TEMPLATE_ID = "template_otpauth";
-
-// ALL PICTURES ONLINE - NO UPLOAD NEEDED
+const TEMPLATE_ID = "template_1c0d5vg";
 const cars = [
   {name:"Audi S5 2023", price:42500, img:"https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=800&q=80", desc:"Black • Automatic • Petrol"},
   {name:"Toyota Land Cruiser Prado 2024", price:68500, img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80", desc:"White • 4WD • Diesel • 7 Seats"},
@@ -102,12 +91,10 @@ const cars = [
   {name:"Mazda CX-5 2024", price:32900, img:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=80", desc:"Red • Automatic • AWD"},
   {name:"Jeep Wrangler 2024", price:41900, img:"https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=800&q=80", desc:"Green • 4WD • Off-Road"}
 ];
-
 const grid = document.getElementById('cars');
 cars.forEach(c=>{
   grid.innerHTML += `<div class="card"><img src="${c.img}" alt="${c.name}"><div class="card-body"><h3>${c.name}</h3><p>${c.desc}</p><div class="price">$${c.price.toLocaleString()}</div><button class="buy">Pay Now / Buy</button></div></div>`;
 });
-
 let playing = false;
 function toggleMusic(){
   const m = document.getElementById('bgMusic');
@@ -115,7 +102,6 @@ function toggleMusic(){
   if(!playing){ m.play(); playing=true; b.textContent='⏸ Pause Song'; }
   else{ m.pause(); playing=false; b.textContent='▶ Play Song'; }
 }
-
 let currentOTP = "";
 async function sendOTPClick(){
   const email = document.getElementById('emailInput').value.trim();
