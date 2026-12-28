@@ -1,44 +1,85 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Star Bright Autos | Sign Up To View Cars</title>
+<title>Star Bright Autos | Texas Cars</title>
 <script src="https://checkout.flutterwave.com/v3.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f6f8;color:#10141d}
-header{background:#fff;padding:14px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.logo{display:flex;gap:10px;align-items:center}.logo-icon{width:44px;height:44px;background:#e9b92e;border-radius:12px;display:grid;place-items:center;font-size:26px}
-.logo h1{font-size:18px}.logo small{font-size:10px;letter-spacing:2px;color:#888}
-.btn{border:none;border-radius:8px;padding:12px 19px;font-weight:800;cursor:pointer}.btn-dark{background:#10141d;color:#fff}.btn-gold{background:#e9b92e;color:#111}
-.topbar{background:#10141d;color:#fff;text-align:center;padding:9px;font-size:12px}.topbar b{color:#e9b92e}
-.welcome{max-width:1100px;margin:25px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.welcome-card{background:#10141d;color:#fff;border-radius:18px;padding:28px}
-.welcome-card h2{font-size:42px;line-height:1.05}.welcome-card h2 span{color:#e9b92e}.welcome-card p{color:#d3d8e0;margin:14px 0}
-.signup-card{background:#fff;border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.signup-card h3{font-size:24px}.signup-card p{color:#666;font-size:13px;margin:6px 0 12px}
-.signup-card input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0}
-.full-btn{width:100%;padding:14px;border:none;border-radius:9px;background:#e9b92e;font-weight:900;margin-top:10px;cursor:pointer}
-.music-box{background:#fff;border-radius:14px;padding:14px;margin-top:16px;color:#111}
-.play-big{width:100%;padding:14px;border:none;border-radius:10px;background:#1DB954;color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
-.section{max-width:1250px;margin:auto;padding:50px 20px}.section h2{text-align:center;font-size:32px}.section p{text-align:center;color:#666;margin:8px 0 20px}
-.tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}.search{padding:12px;border:1px solid #ddd;border-radius:9px;width:280px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{background:#fff;border:1px solid #ddd;border-radius:30px;padding:9px 16px;font-weight:800;cursor:pointer}.filter-btn.active{background:#10141d;color:#fff}
-.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.car-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}.car-image{height:220px;position:relative;background:#ddd}.car-image img{width:100%;height:100%;object-fit:cover}.cat{position:absolute;top:12px;left:12px;background:#e9b92e;padding:5px 10px;border-radius:5px;font-size:10px;font-weight:900}
-.car-info{padding:18px}.car-info h3{font-size:17px}.desc{color:#888;font-size:12px}.price{font-size:24px;font-weight:900;margin:12px 0 2px}.dep{color:#b08414;font-size:12px;font-weight:800}
-.two-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two-btns button{padding:13px;border:none;border-radius:8px;font-weight:900;cursor:pointer}.reserve{background:#e9b92e}.buy{background:#10141d;color:#fff}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;justify-content:center;align-items:center;padding:15px}.modal.open{display:flex}.modal-box{background:#fff;width:100%;max-width:470px;padding:26px;border-radius:17px;max-height:92vh;overflow:auto}.modal-box input,.modal-box select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:7px 0}.modal-box label{font-size:12px;font-weight:800}
-footer{background:#0b1019;color:#fff;padding:35px 6%;text-align:center;font-size:13px}
-@media(max-width:800px){.welcome{grid-template-columns:1fr}.cars{grid-template-columns:1fr}.welcome-card h2{font-size:32px}}
+body{background:#0a1628;color:#fff}
+/* HEADER - Picture 1 */
+header{background:#0a1628;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{display:flex;gap:12px;align-items:center}
+.logo-icon{width:56px;height:56px;background:#f5c518;border-radius:16px;display:grid;place-items:center;font-size:32px;color:#0a1628;flex-shrink:0}
+.logo h1{font-size:22px;line-height:1}.logo small{font-size:13px;letter-spacing:3px;color:#f5c518;font-weight:900}
+.btn-pill{background:#fff;color:#111;border:none;border-radius:30px;padding:13px 28px;font-weight:900;cursor:pointer;font-size:16px}
+.btn-gold{background:#f5c518;color:#111;border:none;border-radius:10px;padding:16px;width:100%;font-weight:900;cursor:pointer;font-size:17px}
+/* MUSIC - No more Page not found */
+.music{padding:14px 5% 0;font-size:15px;font-weight:700}
+.music-box{background:#111318;border-radius:16px;padding:18px;text-align:center;margin:12px 5% 0}
+.music-box h3{font-size:19px}.music-box p{color:#aaa;font-size:13px;margin:6px 0 12px}
+.spotify-btn{display:inline-block;background:#1DB954;color:#fff;padding:12px 26px;border-radius:30px;font-weight:900;text-decoration:none}
+/* HERO 1 - Picture 1 Premium Texas Cars */
+.hero1{position:relative;margin:18px 5% 0;border-radius:20px;overflow:hidden;min-height:380px;display:flex;align-items:center;background:#000}
+.hero1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero1::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1628 10%,rgba(10,22,40,.55) 60%,transparent)}
+.hero1-content{position:relative;z-index:2;padding:28px 24px;max-width:620px}
+.pill{display:inline-block;background:#f5c518;color:#111;padding:10px 20px;border-radius:30px;font-weight:900;font-size:14px;margin-bottom:16px}
+.hero1 h2{font-size:44px;line-height:1.08}.hero1 h2 span{color:#f5c518}
+.hero1 p{color:#d5dbe5;font-size:16px;line-height:1.6;margin:14px 0}
+/* HERO 2 - Picture 2 Texas Cars Easy Deposit */
+.hero2{padding:36px 5% 8px;text-align:center}
+.hero2 h1{font-size:46px;line-height:1.15;margin-top:16px}.hero2 h1 span{color:#f5c518}
+.hero2 p{color:#cbd5e1;font-size:18px;line-height:1.6;max-width:600px;margin:16px auto}
+.rating{font-size:18px;margin:10px 0 10px}.rating b{color:#f5c518;font-size:22px}
+/* CARDS - Picture 2 + 3 */
+.card{background:#16263f;border-radius:20px;padding:26px;margin:18px 5%}
+.card h2{font-size:32px}.card>p{color:#aab8cc;font-size:16px;margin:8px 0 18px;line-height:1.5}
+.card label{display:block;color:#cbd5e1;font-size:16px;margin:14px 0 7px}
+.card input,.card select{width:100%;padding:16px;border:none;border-radius:10px;font-size:16px;background:#fff;color:#111;outline:none}
+.section{padding:20px 5% 50px}.section h2{font-size:34px;text-align:center}.section>p{text-align:center;color:#aab8cc;margin:8px 0 20px}
+.tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:20px 0}
+.search{padding:13px;border:1px solid #2a3a55;background:#12203a;color:#fff;border-radius:10px;width:280px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{background:#12203a;color:#fff;border:1px solid #2a3a55;border-radius:30px;padding:10px 18px;font-weight:800;cursor:pointer}.filter-btn.active{background:#f5c518;color:#111;border-color:#f5c518}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.car-card{background:#12203a;border:1px solid #24344f;border-radius:18px;overflow:hidden}
+.car-image{height:210px;position:relative;background:#1a2c4a}.car-image img{width:100%;height:100%;object-fit:cover}
+.cat{position:absolute;top:12px;left:12px;background:#f5c518;color:#111;padding:5px 11px;border-radius:6px;font-size:11px;font-weight:900}
+.car-info{padding:18px}.car-info h3{font-size:17px}.desc{color:#94a3b8;font-size:12px;margin-top:4px}.price{font-size:25px;font-weight:900;margin:12px 0 2px}.dep{color:#f5c518;font-size:12px;font-weight:800}
+.two-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.two-btns button{padding:13px;border:none;border-radius:9px;font-weight:900;cursor:pointer}.reserve{background:#f5c518;color:#111}.buy{background:#fff;color:#111}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;justify-content:center;align-items:center;padding:15px}.modal.open{display:flex}.modal-box{background:#fff;color:#111;width:100%;max-width:470px;padding:26px;border-radius:18px;max-height:92vh;overflow:auto}.modal-box input,.modal-box select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;margin:7px 0}.modal-box label{font-size:12px;font-weight:800}
+footer{background:#070f1e;color:#8a97a8;padding:30px 5%;text-align:center;font-size:13px;line-height:1.8}
+@media(max-width:800px){.cars{grid-template-columns:1fr}.hero1 h2{font-size:36px}.hero2 h1{font-size:38px}.logo h1{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="topbar">🎵 BABY I'M BACK - The Kid LAROI • ✦ <b>$500 GIFT CARD</b> • FIRST 50 BUYERS</div>
-<header><div class="logo"><div class="logo-icon">★</div><div><h1>STAR BRIGHT AUTOS</h1><small>TEXAS • WORLDWIDE</small></div></div><div id="headerUser"></div></header>
-<div id="signupPage"><div class="welcome"><div class="welcome-card"><h2>Drive Your Dream.<br><span>Anywhere In The World.</span></h2><p>Sign up free to unlock all 28 premium Texas cars. Then you can reserve for $500 or pay full price.</p><p>✓ Video Inspection &nbsp; ✓ Worldwide Shipping &nbsp; ✓ Secure Payment via Flutterwave</p><div class="music-box"><h3>🎵 Now Playing</h3><p><b>BABY I'M BACK</b> - The Kid LAROI • 2:51</p><iframe id="songPlayer" style="border-radius:12px" src="https://open.spotify.com/embed/track/7ouMYWpwJ422jRcDASZB7x" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><button class="play-big" onclick="playSong()">▶ TAP TO PLAY SONG 🎵</button></div></div><div class="signup-card"><h3>🔓 Create Your Account</h3><p>Sign up to unlock cars. No OTP. Takes 10 seconds.</p><label>Full Name</label><input id="suName" placeholder="Enter your full name"><label>Email Address</label><input id="suEmail" type="email" placeholder="Enter your email"><label>WhatsApp Number</label><input id="suPhone" type="tel" placeholder="Your WhatsApp number"><button class="full-btn" onclick="doSignup()">Create Account & View Cars →</button><p id="signupError" style="color:red;font-size:13px;margin-top:8px"></p></div></div></div>
-<div id="carsPage" style="display:none"><section class="section" id="inventory"><h2 id="welcomeTitle">Explore Our Premium Vehicles</h2><p>Reserve for $500 or pay full price. All payments via Flutterwave.</p><div class="tools"><input class="search" id="searchInput" placeholder="Search car..." oninput="applyFilters()"><div class="filters"><button class="filter-btn active" onclick="filterCars('All',this)">All Cars</button><button class="filter-btn" onclick="filterCars('SUV',this)">SUV</button><button class="filter-btn" onclick="filterCars('Electric',this)">Electric</button><button class="filter-btn" onclick="filterCars('Luxury',this)">Luxury</button><button class="filter-btn" onclick="filterCars('Pickup',this)">Pickup</button></div></div><div id="carCount" style="color:#888;font-size:13px;margin-bottom:12px"></div><div class="cars" id="cars"></div></section></div>
-<footer>© 2026 Star Bright Autos • Texas, USA • Worldwide Delivery • <span onclick="logout()" style="cursor:pointer;color:#e9b92e">Logout / Switch Account</span></footer>
-<div class="modal" id="payModal"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="payTitle">Pay / Reserve</h3><button onclick="closeModal('payModal')" style="border:none;background:none;font-size:26px;cursor:pointer">×</button></div><p id="payDesc"></p><label>Select Vehicle</label><select id="payCar"></select><label>Payment Type</label><select id="paymentType"><option value="deposit">Reserve - $500 Deposit</option><option value="full">Pay Full Price</option></select><label>Full Name</label><input id="payName" placeholder="Your full name"><label>Email</label><input id="payEmail" type="email" placeholder="Email for receipt"><label>Phone / WhatsApp</label><input id="payPhone" placeholder="Your phone"><button class="full-btn" onclick="payWithFlutterwave()">💳 Continue To Secure Payment →</button></div></div>
+<header><div class="logo"><div class="logo-icon">★</div><div><h1>STAR BRIGHT AUTOS</h1><small>TEXAS • WORLDWIDE</small></div></div><div id="headerUser"><button class="btn-pill" onclick="document.getElementById('suName').focus()">My Account</button></div></header>
+
+<div class="music">🎵 Now Playing: <b>BABY I'M BACK</b> - The Kid LAROI</div>
+<div class="music-box"><h3>🎵 BABY I'M BACK - The Kid LAROI</h3><p>Tap to listen on Spotify while you browse</p><a class="spotify-btn" href="https://open.spotify.com/search/BABY%20I%27M%20BACK%20The%20Kid%20LAROI" target="_blank">▶ Open in Spotify</a></div>
+
+<div id="signupPage">
+<!-- HERO 1 - Picture 1 -->
+<div class="hero1"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80" alt=""><div class="hero1-content"><span class="pill">✦ $500 GIFT CARD • FIRST 50 BUYERS</span><h2>Premium Texas Cars.<br><span>Delivered To Your Country.</span></h2><p>Inspected, clean-title cars from Texas. Reserve with a small deposit, inspect by video call, then we ship to you.</p><button class="btn-pill" style="background:#f5c518" onclick="document.getElementById('suName').focus()">Create Free Account →</button></div></div>
+
+<!-- HERO 2 - Picture 2 -->
+<div class="hero2"><span class="pill">$500 Gift Card - First 50 Buyers</span><h1>Texas Cars.<br><span>Easy Deposit.</span><br><span>Worldwide Delivery.</span></h1><p>Clean Texas cars. No hidden fees. Reserve with a deposit and we deliver to your country.</p><div class="rating"><b>★</b> 4.9 Rating | 2,400+ Happy Customers | Ships Worldwide</div></div>
+
+<!-- CREATE ACCOUNT - Picture 2 + 3 -->
+<div class="card"><h2>Create Your Account</h2><p>Create an account to reserve a car and track your order.</p><label>Full Name</label><input id="suName" placeholder="Enter your full name"><label>Email Address</label><input id="suEmail" type="email" placeholder="Enter your email address"><label>Phone Number</label><input id="suPhone" type="tel" placeholder="Enter your phone number"><label>Country</label><select id="suCountry"><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>Cameroon</option><option>USA</option><option>UK</option><option>Canada</option><option>Other</option></select><label>Create Password</label><input id="suPass" type="password" placeholder="Create a password"><button class="btn-gold" style="margin-top:18px" onclick="doSignup()">Create Account</button><p id="signupError" style="color:#ff8a8a;font-size:13px;margin-top:8px"></p></div>
+
+<!-- LOGIN - Picture 3 -->
+<div class="card"><h2>Login</h2><label>Email Address</label><input id="liEmail" type="email" placeholder="Enter your email address"><label>Password</label><input id="liPass" type="password" placeholder="Enter your password"><button class="btn-gold" style="margin-top:18px" onclick="doLogin()">Login</button><p id="loginError" style="color:#ff8a8a;font-size:13px;margin-top:8px"></p></div>
+</div>
+
+<div id="carsPage" style="display:none">
+<div class="hero1" style="min-height:280px"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt=""><div class="hero1-content"><span class="pill">✦ $500 GIFT CARD • FIRST 50 BUYERS</span><h2 id="welcomeTitle" style="font-size:36px">Premium Texas Cars.<br><span>Delivered To Your Country.</span></h2><p>Welcome back! Choose your car below.</p></div></div>
+<section class="section"><h2>Featured Cars in Texas</h2><p>28 cars • Reserve $500 • Or Pay Full Price</p><div class="tools"><input class="search" id="searchInput" placeholder="Search car..." oninput="applyFilters()"><div class="filters"><button class="filter-btn active" onclick="filterCars('All',this)">All Cars</button><button class="filter-btn" onclick="filterCars('SUV',this)">SUV</button><button class="filter-btn" onclick="filterCars('Electric',this)">Electric</button><button class="filter-btn" onclick="filterCars('Luxury',this)">Luxury</button><button class="filter-btn" onclick="filterCars('Pickup',this)">Pickup</button></div></div><div id="carCount" style="color:#94a3b8;font-size:13px;margin-bottom:12px"></div><div class="cars" id="cars"></div></section>
+</div>
+
+<footer>© 2026 Star Bright Autos • Texas, USA • Worldwide Delivery<br><span onclick="logout()" style="cursor:pointer;color:#f5c518">Logout / Switch Account</span></footer>
+<div class="modal" id="payModal"><div class="modal-box"><div style="display:flex;justify-content:space-between"><h3 id="payTitle">Pay / Reserve</h3><button onclick="closeModal('payModal')" style="border:none;background:none;font-size:26px;cursor:pointer">×</button></div><p id="payDesc"></p><label>Select Vehicle</label><select id="payCar"></select><label>Payment Type</label><select id="paymentType"><option value="deposit">Reserve - $500 Deposit</option><option value="full">Pay Full Price</option></select><label>Full Name</label><input id="payName" placeholder="Your full name"><label>Email</label><input id="payEmail" type="email" placeholder="Email for receipt"><label>Phone / WhatsApp</label><input id="payPhone" placeholder="Your phone"><button class="btn-gold" onclick="payWithFlutterwave()">💳 Continue To Secure Payment →</button></div></div>
 <script>
 const U="https://images.unsplash.com/photo-";
 const cars=[
@@ -72,14 +113,14 @@ const cars=[
 {name:"Ford Expedition Platinum 2024",price:59900,cat:"SUV",img:U+"1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",fb:U+"1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80",desc:"White • 4WD • Off-Road • SUV"}
 ];
 let currentFilter='All';
-function playSong(){document.getElementById('songPlayer').src="https://open.spotify.com/embed/track/7ouMYWpwJ422jRcDASZB7x?autoplay=1";window.open("https://open.spotify.com/search/BABY%20I%27M%20BACK%20The%20Kid%20LAROI","_blank");}
 function isSignedUp(){try{return !!localStorage.getItem('sba_user');}catch(e){return false;}}
-function showPage(){if(isSignedUp()){var u=JSON.parse(localStorage.getItem('sba_user'));document.getElementById('signupPage').style.display='none';document.getElementById('carsPage').style.display='block';document.getElementById('headerUser').innerHTML='<b>Hi, '+u.name+' 👋</b>';document.getElementById('welcomeTitle').textContent='Welcome '+u.name+' - Explore Our Premium Vehicles';renderCars(cars);}else{document.getElementById('signupPage').style.display='block';document.getElementById('carsPage').style.display='none';document.getElementById('headerUser').innerHTML='<button class="btn btn-dark" onclick="document.getElementById(\'suName\').focus()">Sign Up</button>';}}
-function doSignup(){var n=document.getElementById('suName').value.trim();var em=document.getElementById('suEmail').value.trim();var ph=document.getElementById('suPhone').value.trim();if(!n||!em||!ph){alert('Please fill ALL 3: Name, Email and WhatsApp');return;}try{localStorage.setItem('sba_user',JSON.stringify({name:n,email:em,phone:ph}));}catch(e){alert('Your browser blocked saving. Use Chrome.');return;}document.getElementById('payName').value=n;document.getElementById('payEmail').value=em;document.getElementById('payPhone').value=ph;alert('Welcome '+n+'! Taking you to cars now 🎉');showPage();}
+function showPage(){if(isSignedUp()){var u=JSON.parse(localStorage.getItem('sba_user'));document.getElementById('signupPage').style.display='none';document.getElementById('carsPage').style.display='block';document.getElementById('headerUser').innerHTML='<button class="btn-pill" onclick="logout()">Logout</button>';document.getElementById('welcomeTitle').innerHTML='Welcome '+u.name+'<br><span>Delivered To Your Country.</span>';renderCars(cars);}else{document.getElementById('signupPage').style.display='block';document.getElementById('carsPage').style.display='none';document.getElementById('headerUser').innerHTML='<button class="btn-pill" onclick="document.getElementById(\'suName\').focus()">My Account</button>';}}
+function doSignup(){var n=document.getElementById('suName').value.trim();var em=document.getElementById('suEmail').value.trim();var ph=document.getElementById('suPhone').value.trim();var co=document.getElementById('suCountry').value;var pw=document.getElementById('suPass').value;var err=document.getElementById('signupError');if(!n||!em||!ph||!pw){err.textContent='Please fill ALL fields';return;}try{localStorage.setItem('sba_user',JSON.stringify({name:n,email:em,phone:ph,country:co,pass:pw}));}catch(e){alert('Browser blocked saving. Use Chrome.');return;}document.getElementById('payName').value=n;document.getElementById('payEmail').value=em;document.getElementById('payPhone').value=ph;alert('Welcome '+n+'!');showPage();}
+function doLogin(){var em=document.getElementById('liEmail').value.trim();var pw=document.getElementById('liPass').value;var err=document.getElementById('loginError');try{var u=JSON.parse(localStorage.getItem('sba_user')||'null');}catch(e){var u=null;}if(!u){err.textContent='No account found. Please Create Account first.';return;}if(em.toLowerCase()!==u.email.toLowerCase()||pw!==u.pass){err.textContent='Wrong email or password.';return;}alert('Welcome back '+u.name+'!');showPage();}
 function logout(){localStorage.removeItem('sba_user');showPage();window.scrollTo(0,0);}
 function renderCars(list){document.getElementById('carCount').textContent='Showing '+list.length+' vehicles';document.getElementById('cars').innerHTML=list.map(c=>`<div class="car-card"><div class="car-image"><img src="${c.img}" onerror="this.onerror=null;this.src='${c.fb}'" loading="lazy"><span class="cat">${c.cat.toUpperCase()}</span></div><div class="car-info"><h3>${c.name}</h3><p class="desc">${c.desc}</p><div class="price">$${c.price.toLocaleString()}</div><div class="dep">Reserve $500 • Or Pay Full</div><div class="two-btns"><button class="reserve" onclick="openPay('${c.name}','deposit')">Reserve $500</button><button class="buy" onclick="openPay('${c.name}','full')">Buy Full Price</button></div></div></div>`).join('');}
 function applyFilters(){var q=document.getElementById('searchInput').value.toLowerCase();renderCars(cars.filter(c=>(currentFilter==='All'||c.cat===currentFilter)&&c.name.toLowerCase().includes(q)));}
-function filterCars(cat,btn){currentFilter=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();}
+function filterCars(cat,btn){currentFilter=cat;documfunction filterCars(cat,btn){currentFilter=cat;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();}
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 function openPay(name,type){var sel=document.getElementById('payCar');sel.innerHTML=cars.map(c=>`<option value="${c.name}" ${c.name===name?'selected':''}>${c.name} - $${c.price.toLocaleString()}</option>`).join('');document.getElementById('paymentType').value=type;var car=cars.find(c=>c.name===name);document.getElementById('payTitle').textContent=type==='deposit'?'Reserve - $500':'Buy Full Price - $'+car.price.toLocaleString();document.getElementById('payDesc').textContent=type==='deposit'?'Reserve '+car.name+' for $500. Balance later after video inspection.':'Pay full price for '+car.name+'.';openModal('payModal');}
